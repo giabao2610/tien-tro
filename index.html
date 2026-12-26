@@ -4,76 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tính tiền trọ tháng này: tiền điện theo công tơ cộng các khoản cố định, gửi phiếu dạng chữ hoặc ảnh.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181E'/%3E%3Crect x='5' y='11' width='22' height='10' rx='2' fill='%23F5F6F8'/%3E%3Crect x='20' y='11' width='7' height='10' rx='2' fill='%23FFDE4D'/%3E%3C/svg%3E">
-<title>Tiền trọ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C1838'/%3E%3Cpath d='M16 7 6.5 15H9v10h14V15h2.5z' fill='%23C9B0DE'/%3E%3Cpath d='M13.5 25v-6h5v6z' fill='%232C1838'/%3E%3C/svg%3E">
+<title>Rently</title>
+<meta name="theme-color" content="#EFEDF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1222" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;family=Cormorant+Garamond:wght@600&amp;display=swap">
 <style>
+/* Chữ số Cormorant Garamond dạng cao bằng nhau, cùng bề rộng. Ảnh phiếu vẽ bằng canvas không chọn được
+   kiểu số (font-variant-numeric), nên phải có phông riêng cho 10 chữ số. Giấy phép: SIL OFL 1.1. */
+@font-face { font-family: "Rently Figures"; font-weight: 600; unicode-range: U+30-39; src: url(data:font/woff2;base64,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) format("woff2"); }
 /* Bố cục: bên trái là số điện tháng này (kèm số tháng trước) và đơn giá; bên phải là phiếu để gửi. Điện thoại: một cột, phiếu ngay dưới ô nhập số. */
 :root {
-  --ground: #E5E8EE;
-  --sheet: #FCFCFD;
-  --ink: #161B27;
-  --ink-soft: #566075;
-  --rule: #C8CEDA;
-  --edge: #7B8497;
-  --meter: #15181E;
-  --meter-edge: #353B47;
-  --digit: #F5F6F8;
-  --digit-soft: #8B93A3;
-  --mark: #FFDE4D;
-  --mark-ink: #161B27;
-  --bad: #B3261E;
-  --shadow: 0 1px 2px rgb(22 27 39 / .06), 0 12px 28px -16px rgb(22 27 39 / .32);
+  --ground: #EFEDF4;
+  --field: #F8F6FB;
+  --ink: #2C1838;
+  --ink-soft: #655672;
+  --rule: #CFC8DA;
+  --edge: #8F809D;
+  --accent: #7B2D5E;
+  --bad: #A3261E;
 
-  --font-display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-display: "Rently Figures", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --t-small: .8125rem;
   --t-base: 1rem;
-  --t-slip: 1.75rem;
-  --t-title: 2.25rem;
-  --t-meter: clamp(1.75rem, 1.2rem + 2.2vw, 2.25rem);
-  --t-total: 2.75rem;
+  --t-slip: 2.125rem;
+  --t-title: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  --t-meter: clamp(2.25rem, 1.8rem + 2vw, 2.75rem);
+  --t-total: clamp(2.5rem, 2rem + 2.2vw, 3.25rem);
 
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #0E1116;
-    --sheet: #181C24;
-    --ink: #E6E9EF;
-    --ink-soft: #9BA3B4;
-    --rule: #303746;
-    --edge: #687183;
-    --meter: #07090C;
-    --meter-edge: #3B4251;
-    --digit: #F5F6F8;
-    --digit-soft: #7E8697;
-    --mark: #EBCB3E;
-    --mark-ink: #12151B;
-    --bad: #FF8F84;
-    --shadow: 0 1px 2px rgb(0 0 0 / .45), 0 12px 32px -14px rgb(0 0 0 / .7);
+    --ground: #1B1222;
+    --field: #271B31;
+    --ink: #EFEAF5;
+    --ink-soft: #B3A6C2;
+    --rule: #45374F;
+    --edge: #7F6F8E;
+    --accent: #E8A0C8;
+    --bad: #FF9C90;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #0E1116;
-  --sheet: #181C24;
-  --ink: #E6E9EF;
-  --ink-soft: #9BA3B4;
-  --rule: #303746;
-  --edge: #687183;
-  --meter: #07090C;
-  --meter-edge: #3B4251;
-  --digit: #F5F6F8;
-  --digit-soft: #7E8697;
-  --mark: #EBCB3E;
-  --mark-ink: #12151B;
-  --bad: #FF8F84;
-  --shadow: 0 1px 2px rgb(0 0 0 / .45), 0 12px 32px -14px rgb(0 0 0 / .7);
+  --ground: #1B1222;
+  --field: #271B31;
+  --ink: #EFEAF5;
+  --ink-soft: #B3A6C2;
+  --rule: #45374F;
+  --edge: #7F6F8E;
+  --accent: #E8A0C8;
+  --bad: #FF9C90;
   color-scheme: dark;
 }
 
@@ -85,10 +72,11 @@ body {
   font-family: var(--font-body);
   font-size: var(--t-base);
   line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 [hidden] { display: none !important; }
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; font-variant-numeric: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -97,15 +85,15 @@ button { cursor: pointer; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 24px; }
 .top h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-title); line-height: 1; text-wrap: balance; }
-.stepper { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--edge); border-radius: 999px; background: var(--sheet); }
+.stepper { display: inline-flex; align-items: center; gap: 2px; margin-inline: -6px; }
 .stepper button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); }
-.stepper button:hover { background: var(--ground); color: var(--ink); }
+.stepper button:hover { color: var(--accent); }
 .stepper svg { display: block; width: 16px; height: 16px; }
-.stepper output { min-width: 7.5em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper output { min-width: 7.5em; text-align: center; font-weight: 600; }
 
-.noscript { margin: 0 0 20px; padding: 12px 14px; border: 1.5px solid var(--bad); border-radius: 8px; background: var(--sheet); color: var(--bad); font-weight: 500; }
+.noscript { margin: 0 0 20px; padding: 12px 14px; border: 1.5px solid var(--bad); color: var(--bad); font-weight: 500; }
 
-.label { margin: 0 0 12px; font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.label { margin: 0 0 12px; font-size: var(--t-base); font-weight: 600; }
 
 .bench { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "readings" "slip" "prices"; }
 .readings { grid-area: readings; min-width: 0; }
@@ -118,7 +106,7 @@ button { cursor: pointer; }
 }
 
 /* Số tháng trước */
-.prev { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); color: var(--ink-soft); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.prev { margin: 0 0 16px; color: var(--ink-soft); font-size: .9375rem; }
 .prev b { color: var(--ink); font-weight: 600; }
 
 /* Ô công tơ */
@@ -130,61 +118,50 @@ button { cursor: pointer; }
 .meter-new { grid-area: m-new; }
 .arrow { grid-area: arrow; color: var(--ink-soft); }
 .arrow svg { display: block; width: 18px; height: 18px; }
-.meter {
-  display: flex; align-items: baseline; gap: 8px; min-width: 0;
-  padding: 10px 12px 8px 14px;
-  border: 1px solid var(--meter-edge); border-radius: 8px;
-  background-color: var(--meter);
-  background-image: linear-gradient(rgb(255 255 255 / .07), transparent 38%, transparent 62%, rgb(255 255 255 / .05));
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / .55);
-}
-.meter:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.meter { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 0 2px 4px; border-bottom: 2px solid var(--ink); }
+.meter:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
 .meter input {
   flex: 1 1 auto; width: 100%; min-width: 0; padding: 0; border: 0; outline: 0;
-  background: transparent; color: var(--digit); caret-color: var(--mark);
-  font-family: var(--font-display); font-weight: 500; font-size: var(--t-meter);
-  line-height: 1.15; letter-spacing: .14em; font-variant-numeric: tabular-nums;
+  background: transparent; caret-color: var(--accent);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--t-meter);
+  line-height: 1.15;
 }
-.meter input::placeholder { color: var(--digit-soft); opacity: 1; }
-.meter .unit { flex: none; font-size: var(--t-small); color: var(--digit-soft); }
+.meter input::placeholder { color: var(--ink-soft); opacity: .6; }
+.meter .unit { flex: none; font-size: var(--t-small); color: var(--ink-soft); }
 @media (max-width: 359px) {
   .meters { grid-template-columns: minmax(0, 1fr); grid-template-areas: "l-old" "m-old" "l-new" "m-new"; }
   .arrow { display: none; }
 }
-.usage, .error { margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+.usage, .error { margin: 12px 0 0; }
 .usage { color: var(--ink-soft); }
 .usage b { color: var(--ink); font-weight: 600; }
 .error { color: var(--bad); font-weight: 500; }
 
 /* Phiếu */
-.slip { display: grid; gap: 16px; min-width: 0; padding: 22px 20px 20px; border-radius: 6px; background: var(--sheet); box-shadow: var(--shadow); }
-@media (min-width: 720px) { .slip { padding: 28px 28px 24px; } }
-.slip-head { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
-.slip-head p { margin: 0; font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.slip-head h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-slip); line-height: 1.05; font-variant-numeric: tabular-nums; }
-.lines { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.line { display: grid; grid-template-columns: minmax(0, auto) minmax(1.25em, 1fr) auto; align-items: end; column-gap: 8px; }
+.slip { display: grid; gap: 16px; min-width: 0; padding-top: 8px; }
+.slip-head { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.slip-head p { margin: 0; font-size: .9375rem; color: var(--ink-soft); }
+.slip-head h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-slip); line-height: 1.05; }
+.lines { display: grid; margin: -16px 0 0; padding: 0; list-style: none; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; padding-block: 11px; border-bottom: 1px solid var(--rule); }
+.line:last-child { border-bottom: 0; }
 .line .name { min-width: 0; overflow-wrap: anywhere; }
-.line .dots { margin-bottom: .42em; border-bottom: 2px dotted var(--rule); }
-.line .amt { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.line .how { grid-column: 1 / -1; margin-top: 1px; font-size: var(--t-small); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-top: 14px; border-top: 2px dashed var(--rule); }
+.line .amt { font-weight: 500; text-align: right; white-space: nowrap; }
+.line .how { grid-column: 1 / -1; margin-top: 1px; font-size: var(--t-small); color: var(--ink-soft); }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: -16px; padding-top: 16px; border-top: 2px solid var(--ink); }
 .total > span { font-weight: 600; }
-.total strong { font-family: var(--font-display); font-weight: 600; font-size: var(--t-total); line-height: 1; font-variant-numeric: tabular-nums; }
-.total mark {
-  padding-inline: .1em; border-radius: 2px; color: var(--mark-ink);
-  background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 92%, transparent 92%);
-}
-.total mark.is-blank { background: none; color: var(--ink-soft); }
+.total strong { font-family: var(--font-display); font-weight: 600; font-size: var(--t-total); line-height: 1; }
+.total mark { background: none; color: var(--accent); }
+.total mark.is-blank { color: var(--ink-soft); }
 .words { margin: -8px 0 0; font-size: var(--t-small); font-style: italic; color: var(--ink-soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; flex: 1 1 8em;
-  min-height: 46px; padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 8px;
+  min-height: 50px; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 0;
   background: transparent; color: var(--ink); font-weight: 600; white-space: nowrap; text-decoration: none;
 }
-.btn-primary { background: var(--ink); color: var(--sheet); }
-.btn:hover:not(:disabled) { background: var(--ground); }
+.btn-primary { background: var(--ink); color: var(--ground); }
+.btn:hover:not(:disabled) { background: var(--field); }
 .btn-primary:hover:not(:disabled) { background: var(--ink); opacity: .86; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn:focus-visible { outline-offset: 3px; }
@@ -192,36 +169,36 @@ button { cursor: pointer; }
 .hint, .status { margin: 0; font-size: var(--t-small); color: var(--ink-soft); }
 .status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .link { padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.fallback { width: 100%; min-height: 10em; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 6px; background: var(--ground); color: var(--ink); font-size: var(--t-small); resize: vertical; }
+.fallback { width: 100%; min-height: 10em; padding: 10px 12px; border: 1px solid var(--edge); background: var(--field); color: var(--ink); font-size: var(--t-small); resize: vertical; }
 
 /* Giá & khoản cố định */
 .prices { min-width: 0; padding-top: 16px; border-top: 1px solid var(--rule); }
 .prices summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding-block: 4px; cursor: pointer; list-style: none; }
 .prices summary::-webkit-details-marker { display: none; }
 .prices summary .label { grid-area: 1 / 1; margin: 0; }
-.prices summary .sum { grid-area: 2 / 1 / 3 / 3; font-size: var(--t-small); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.prices summary .sum { grid-area: 2 / 1 / 3 / 3; font-size: var(--t-small); color: var(--ink-soft); }
 .prices summary::after { content: ""; grid-area: 1 / 2; width: 7px; height: 7px; margin: 0 4px 4px 2px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg); }
 .prices[open] summary::after { margin: 4px 4px 0 2px; transform: rotate(-135deg); }
 .prices-body { display: grid; gap: 10px; padding-top: 14px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) 8.5em 40px; align-items: center; gap: 8px; margin: 0; }
 .items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.field { width: 100%; min-width: 0; height: 42px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); color: var(--ink); }
-.field:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.field { width: 100%; min-width: 0; height: 42px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; background: transparent; color: var(--ink); }
+.field:focus { outline: 0; border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
 .money { position: relative; min-width: 0; }
-.money .field { padding-right: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.money .field { padding-right: 1.6em; text-align: right; }
 .money span { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
 .x { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-soft); font-size: 1.25rem; line-height: 1; }
-.x:hover { background: var(--ground); color: var(--bad); }
+.x:hover { color: var(--bad); }
 .add { justify-self: start; padding: 8px 2px; border: 0; background: none; color: var(--ink); font-weight: 600; }
 .add:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Ảnh phiếu */
-.shot { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 16px; border: 0; border-radius: 10px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow); }
+.shot { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 16px; border: 0; background: var(--field); color: var(--ink); }
 .shot[open] { display: grid; gap: 12px; }
-.shot::backdrop { background: rgb(10 12 16 / .55); }
+.shot::backdrop { background: rgb(27 18 34 / .6); }
 .shot-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .shot-head h2 { margin: 0; font-size: var(--t-base); font-weight: 600; }
-.shot-img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border: 1px solid var(--rule); border-radius: 6px; }
+.shot-img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border: 1px solid var(--rule); }
 .shot-note { margin: 0; font-size: var(--t-small); color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -233,7 +210,7 @@ button { cursor: pointer; }
 <main class="wrap">
   <noscript><p class="noscript">Trang đang mở ở chế độ xem trước nên các nút bấm không chạy. Hãy mở trang bằng trình duyệt (Safari hoặc Chrome) qua đường link.</p></noscript>
   <header class="top">
-    <h1>Tiền trọ</h1>
+    <h1>Rently</h1>
     <div class="stepper" role="group" aria-label="Tháng của phiếu">
       <button type="button" id="prev-month" aria-label="Lùi một tháng">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -272,11 +249,11 @@ button { cursor: pointer; }
         <h2 id="slip-month">Tháng 10/2026</h2>
       </header>
       <ul class="lines" id="lines">
-        <li class="line"><span class="name">Tiền điện</span><span class="dots" aria-hidden="true"></span><span class="amt">360.000đ</span><span class="how">1313 − 1223 = 90 kWh × 4.000đ</span></li>
-        <li class="line"><span class="name">Tiền phòng</span><span class="dots" aria-hidden="true"></span><span class="amt">3.000.000đ</span></li>
-        <li class="line"><span class="name">Tiền nước</span><span class="dots" aria-hidden="true"></span><span class="amt">60.000đ</span></li>
-        <li class="line"><span class="name">Tiền rác</span><span class="dots" aria-hidden="true"></span><span class="amt">20.000đ</span></li>
-        <li class="line"><span class="name">Tiền xe</span><span class="dots" aria-hidden="true"></span><span class="amt">150.000đ</span></li>
+        <li class="line"><span class="name">Tiền điện</span><span class="amt">360.000đ</span><span class="how">1313 − 1223 = 90 kWh × 4.000đ</span></li>
+        <li class="line"><span class="name">Tiền phòng</span><span class="amt">3.000.000đ</span></li>
+        <li class="line"><span class="name">Tiền nước</span><span class="amt">60.000đ</span></li>
+        <li class="line"><span class="name">Tiền rác</span><span class="amt">20.000đ</span></li>
+        <li class="line"><span class="name">Tiền xe</span><span class="amt">150.000đ</span></li>
       </ul>
       <div class="total"><span>Tổng cộng</span><strong><mark id="total">3.590.000đ</mark></strong></div>
       <p class="words" id="words">Bằng chữ: Ba triệu năm trăm chín mươi nghìn đồng.</p>
@@ -514,9 +491,7 @@ button { cursor: pointer; }
 
   function slipLine(name, amount, how) {
     const li = el('li', 'line');
-    const dots = el('span', 'dots');
-    dots.setAttribute('aria-hidden', 'true');
-    li.append(el('span', 'name', name), dots, el('span', 'amt', amount));
+    li.append(el('span', 'name', name), el('span', 'amt', amount));
     if (how) li.append(el('span', 'how', how));
     return li;
   }
@@ -687,9 +662,9 @@ button { cursor: pointer; }
 
   // ---- Chép phiếu dạng ảnh ----
   // Ảnh luôn là tờ phiếu nền sáng, không đổi theo giao diện tối.
-  const PAPER = { bg: '#FCFCFD', ink: '#161B27', soft: '#566075', rule: '#C8CEDA', mark: '#FFDE4D' };
+  const PAPER = { bg: '#F3F1F8', ink: '#2C1838', soft: '#655672', rule: '#CFC8DA', accent: '#7B2D5E' };
   const BODY = '"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-  const DISPLAY = '"Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif';
+  const DISPLAY = '"Rently Figures", "Cormorant Garamond", Georgia, "Times New Roman", serif';
 
   function wrapText(ctx, text, width) {
     const lines = [];
@@ -728,12 +703,11 @@ button { cursor: pointer; }
         ctx.textAlign = align;
         ctx.fillText(str, x, y);
       };
-      const rule = (y, width, dash) => {
+      const rule = (y, width, color) => {
         if (!draw) return;
         ctx.save();
-        ctx.strokeStyle = dash ? PAPER.rule : PAPER.ink;
+        ctx.strokeStyle = color;
         ctx.lineWidth = width;
-        if (dash) ctx.setLineDash(dash);
         ctx.beginPath();
         ctx.moveTo(PAD, y);
         ctx.lineTo(right, y);
@@ -742,11 +716,11 @@ button { cursor: pointer; }
       };
 
       let y = PAD + 13;
-      text('PHIẾU TIỀN TRỌ', PAD, y, `600 13px ${BODY}`, PAPER.soft);
+      text('Phiếu tiền trọ', PAD, y, `400 15px ${BODY}`, PAPER.soft);
       y += 36;
-      text(`Tháng ${monthLabel(bill.month)}`, PAD, y, `600 32px ${DISPLAY}`, PAPER.ink);
+      text(`Tháng ${monthLabel(bill.month)}`, PAD, y, `600 38px ${DISPLAY}`, PAPER.ink);
       y += 15;
-      rule(y, 2);
+      rule(y, 2, PAPER.ink);
       y += 17;
 
       for (const row of rows) {
@@ -755,21 +729,8 @@ button { cursor: pointer; }
         const amountWidth = ctx.measureText(row.amount).width;
         ctx.font = `400 17px ${BODY}`;
         const name = fitText(ctx, row.name, right - PAD - amountWidth - 48);
-        const nameWidth = ctx.measureText(name).width;
         text(name, PAD, y, `400 17px ${BODY}`, PAPER.ink);
         text(row.amount, right, y, `500 17px ${BODY}`, PAPER.ink, 'right');
-        if (draw) {
-          ctx.save();
-          ctx.strokeStyle = PAPER.rule;
-          ctx.lineWidth = 2;
-          ctx.lineCap = 'round';
-          ctx.setLineDash([0.1, 5]);
-          ctx.beginPath();
-          ctx.moveTo(PAD + nameWidth + 10, y - 4);
-          ctx.lineTo(right - amountWidth - 10, y - 4);
-          ctx.stroke();
-          ctx.restore();
-        }
         if (row.how) {
           y += 20;
           text(row.how, PAD, y, `400 13px ${BODY}`, PAPER.soft);
@@ -778,18 +739,10 @@ button { cursor: pointer; }
       }
 
       y += 4;
-      rule(y, 2, [6, 5]);
+      rule(y, 2, PAPER.ink);
       y += 54;
       const total = money(bill.total);
-      ctx.font = `600 46px ${DISPLAY}`;
-      const m = ctx.measureText(total);
-      if (draw) {
-        const top = y - (m.actualBoundingBoxAscent || 34) - 5;
-        const bottom = y + (m.actualBoundingBoxDescent || 0) + 5;
-        ctx.fillStyle = PAPER.mark;
-        ctx.fillRect(right - m.width - 6, top, m.width + 12, bottom - top);
-      }
-      text(total, right, y, `600 46px ${DISPLAY}`, PAPER.ink, 'right');
+      text(total, right, y, `600 52px ${DISPLAY}`, PAPER.accent, 'right');
       text('Tổng cộng', PAD, y, `600 17px ${BODY}`, PAPER.ink);
 
       if (words) {
@@ -942,7 +895,7 @@ button { cursor: pointer; }
   // Nạp sẵn phông cho ảnh phiếu, để lúc bấm "Sao chép ảnh" chữ trong ảnh đúng phông.
   if (document.fonts && document.fonts.load) {
     const sample = 'Tổng cộng Tiền điện 0123456789đ';
-    for (const font of [`600 32px ${DISPLAY}`, `400 17px ${BODY}`, `500 17px ${BODY}`, `600 17px ${BODY}`, `italic 400 13px ${BODY}`]) {
+    for (const font of [`600 38px ${DISPLAY}`, `400 17px ${BODY}`, `500 17px ${BODY}`, `600 17px ${BODY}`, `italic 400 13px ${BODY}`]) {
       document.fonts.load(font, sample).catch(() => {});
     }
   }
